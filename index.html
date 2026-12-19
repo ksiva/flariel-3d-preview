@@ -17,16 +17,28 @@
 <body>
 <model-viewer id="mv" src="flariel_face_scrub_100ml.glb" alt="flariel Exfoliating Face Scrub 100 ml tube with black faceted cap"
   camera-controls touch-action="pan-y" interaction-prompt="auto" auto-rotate auto-rotate-delay="2500" rotation-per-second="18deg"
-  camera-orbit="0deg 84deg 0.6m" field-of-view="20deg" min-camera-orbit="auto auto 0.12m" max-camera-orbit="auto auto 0.9m"
-  min-field-of-view="6deg" shadow-intensity="0.9" shadow-softness="0.85"
-  exposure="1.0" tone-mapping="neutral" environment-image="neutral" interpolation-decay="120">
+  camera-orbit="180deg 84deg 0.6m" field-of-view="20deg" min-camera-orbit="auto auto 0.12m" max-camera-orbit="auto auto 0.9m"
+  min-field-of-view="6deg" shadow-intensity="0.6" shadow-softness="1"
+  exposure="1.15" tone-mapping="neutral" environment-image="neutral" interpolation-decay="120">
 </model-viewer>
 <div class="bar">
-  <button onclick="mv.resetTurntableRotation(); mv.autoRotate=false; mv.cameraOrbit='0deg 84deg 0.6m'">Front</button>
-  <button onclick="mv.resetTurntableRotation(); mv.autoRotate=false; mv.cameraOrbit='180deg 84deg 0.6m'">Back</button>
-  <button onclick="mv.resetTurntableRotation(); mv.autoRotate=false; mv.cameraOrbit='0deg 150deg 0.45m'">Cap</button>
+  <button onclick="mv.resetTurntableRotation(); mv.autoRotate=false; mv.cameraOrbit='180deg 84deg 0.6m'">Front</button>
+  <button onclick="mv.resetTurntableRotation(); mv.autoRotate=false; mv.cameraOrbit='0deg 84deg 0.6m'">Back</button>
+  <button onclick="mv.resetTurntableRotation(); mv.autoRotate=false; mv.cameraOrbit='180deg 150deg 0.45m'">Cap</button>
 </div>
 <div class="hint">Drag to rotate · scroll or pinch to zoom</div>
-<script>const mv = document.getElementById('mv');</script>
+<script>
+const mv = document.getElementById('mv');
+// soften the cap: matte moulded plastic, no white rim flare
+mv.addEventListener('load', () => {
+  for (const m of mv.model.materials) {
+    const n = (m.name || '').toLowerCase();
+    if (n.includes('darb') || n.includes('cap')) {
+      m.pbrMetallicRoughness.setMetallicFactor(0);
+      m.pbrMetallicRoughness.setRoughnessFactor(0.55);
+    }
+  }
+});
+</script>
 </body>
 </html>
